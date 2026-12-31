@@ -12,6 +12,7 @@ Vd     D     0 PULSE(1.8 0 8n 50p 50p 10n 25n)
 Vdnorm Dnorm 0 PULSE(1.8 0 8n 50p 50p 10n 25n)
 Vclk   CLK   0 PULSE(0 1.8 1n 50p 50p 3n 10n)
 
+.ic v(q)=0 v(x1.x3)=0 v(qnot)=1.8 v(x1.x4)=1.8
 .control
   tran 10p 20n
 
