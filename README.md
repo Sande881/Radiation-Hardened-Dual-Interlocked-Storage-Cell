@@ -58,7 +58,11 @@ Schematic & Symbol:
 
 <img width="690" height="287" alt="image" src="https://github.com/user-attachments/assets/a5f800b5-7c48-4266-a0d6-fe42e0e38250" />
 
-- After the drafting of the schematic and the symbol, we had to test for the working of the DICE first. By using a code block, and simulating a particle strike based upon Messenger's model in reference 3.1.5.
+- After the drafting of the schematic and the symbol, we had to test for the working of the DICE first. By using a code block, and simulating a particle strike based upon Messenger's model in reference 3.1.4. The model can be written simply as:
+
+I(t) = I<sub>o</sub> (e<sup>-at</sup> - e<sup>-bt</sup>)
+
+We model the strike to occur at 8 ns, which start decaying after 500 ps.
 
 Clock and D-input:
 
