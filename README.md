@@ -61,9 +61,11 @@ Schematic & Symbol:
 - After the drafting of the schematic and the symbol, we had to test for the working of the DICE first. By using a code block, and simulating a particle strike based upon Messenger's model in reference 3.1.5.
 
 Clock and D-input:
+
 <img width="887" height="667" alt="image" src="https://github.com/user-attachments/assets/22f0572b-fabb-4bbd-b3ea-d6ebc8d6e0ff" />
 
 DICE Output:
+
 <img width="886" height="676" alt="image" src="https://github.com/user-attachments/assets/908a4a0a-2c63-4979-a4be-14c228557fa1" />
 
 ### 4.2 Iterative Development 
