@@ -3,7 +3,7 @@ name=zap only_toplevel=false value="
 .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
 .include /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice
 
-* --- Supply and Load ---
+ * Supply and Load 
 Vdd VDD 0 1.8
 Vd D 0 1.8
 Vclk CLK 0 PULSE(0 1.8 1n 50p 50p 3n 20n)
@@ -11,10 +11,10 @@ Vclk CLK 0 PULSE(0 1.8 1n 50p 50p 3n 20n)
 Cq Q 0 10f
 Cqnot Qnot 0 10f
 
-* --- Single-Event Upset ---
+ *  Single-Event Upset 
 I_seu Q 0 EXP(0 500u 8n 20p 8.05n 200p)
 
-* --- Simulation and Plotting ---
+ *  Simulation and Plotting 
 .control
 .save all
 tran 10p 30n
