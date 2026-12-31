@@ -13,7 +13,7 @@
 
 - Obtain the Post-Layout parasitics and re-testing for the critical charge.
 
-- Wrap the characterized cell behavior with a digital fault-injected testbench.
+- Wrap the characterized cell behavior with a digital fault-injected testbench in SystemVerilog.
 
 ---
 
@@ -37,6 +37,8 @@
 |------------|------|-------|
 | 29/12/26 | https://hal-lirmm.ccsd.cnrs.fr/lirmm-03035619v1/document | Reference 1 for DICE design|
 | 29/12/26 | https://ieeexplore.ieee.org/document/556880| Reference 2 for DICE design|
+| 29/12/26 | https://www.tutorialspoint.com/vlsi_design/vlsi_design_sequential_mos_logic_circuits.htm | Reference 1 for Standard D-Latch Design|
+| 29/12/26 | https://ngspice.sourceforge.io/docs/ngspice-manual.pdf | Ngspice Scripting Reference|
 
 
 ### 3.2 Key Decisions & Changes
