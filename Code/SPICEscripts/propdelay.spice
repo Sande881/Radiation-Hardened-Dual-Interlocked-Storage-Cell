@@ -1,0 +1,45 @@
+name=zap only_toplevel=false value=
+"
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+.include /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice
+
+* Power Supply
+Vdd_dice VDD     0 1.8
+Vdd_std  VDD_std 0 1.8
+
+* Write 1 on 1st CLK (1ns-4ns), Write 0 on 2nd CLK (11ns-14ns)
+Vd     D     0 PULSE(1.8 0 8n 50p 50p 10n 25n)
+Vdnorm Dnorm 0 PULSE(1.8 0 8n 50p 50p 10n 25n)
+Vclk   CLK   0 PULSE(0 1.8 1n 50p 50p 3n 10n)
+
+.control
+  tran 10p 20n
+
+ *Propagation Delay
+  meas tran tplh_std  trig v(clk) val=0.9 rise=1 targ v(qnorm) val=0.9 rise=1
+  meas tran tphl_std  trig v(clk) val=0.9 rise=2 targ v(qnorm) val=0.9 fall=1
+  meas tran tplh_dice trig v(clk) val=0.9 rise=1 targ v(q)     val=0.9 rise=1
+  meas tran tphl_dice trig v(clk) val=0.9 rise=2 targ v(q)     val=0.9 fall=1
+
+ *Dynamic Power
+  meas tran iavg_std_dyn  avg i(Vdd_std)  from=0n to=20n
+  meas tran iavg_dice_dyn avg i(Vdd_dice) from=0n to=20n
+  let p_std_dyn  = -1.8 * iavg_std_dyn
+  let p_dice_dyn = -1.8 * iavg_dice_dyn
+
+  *Static Leakage Power 
+  meas tran iavg_std_stat  avg i(Vdd_std)  from=5n to=7.5n
+  meas tran iavg_dice_stat avg i(Vdd_dice) from=5n to=7.5n
+  let p_std_stat  = -1.8 * iavg_std_stat
+  let p_dice_stat = -1.8 * iavg_dice_stat
+
+  echo -------------------------------------------------------
+  echo  Metric        , Std_Latch        , DICE_Latch
+  echo  tpLH_s        , $&tplh_std       , $&tplh_dice
+  echo  tpHL_s        , $&tphl_std       , $&tphl_dice
+  echo  Dyn_Power_W   , $&p_std_dyn      , $&p_dice_dyn
+  echo  Stat_Power_W  , $&p_std_stat     , $&p_dice_stat
+  echo -------------------------------------------------------
+  plot v(clk) v(qnorm) v(q)
+.endc
+"
