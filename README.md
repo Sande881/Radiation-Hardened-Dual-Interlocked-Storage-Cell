@@ -72,13 +72,13 @@ DICE Output:
 
 - Following the verification of the working of the DICE, we will now compare it with a standard D-Latch. The D-Latch is a type of latch  that copies its data input (D) to its output (Q) whenever the clock signal is high, and holds that value when the clock signal goes low. It will be designed with a 10-Transistor design taken from reference 3.1.3, with two transmission gates and four inverters.
 
-Schematic & Symbol:
+**Schematic & Symbol:**
 
 <img width="992" height="692" alt="image" src="https://github.com/user-attachments/assets/76f07680-e10b-4678-b9ad-c6e6acc474ad" />
 
 <img width="806" height="281" alt="image" src="https://github.com/user-attachments/assets/67d9b7aa-cc89-47d9-b7d9-b033146699b2" />
 
-D-Latch Output:
+**D-Latch Output:**
 
 <img width="867" height="631" alt="image" src="https://github.com/user-attachments/assets/407f1bc3-30ae-478d-a3a7-22b550cd2448" />
 
@@ -90,21 +90,43 @@ D-Latch Output:
   2. 0 -> 1 Strike (PMOS drain): Injecting current from VDD into Qnot / Qnorm_n.
 
 
-1 -> 0 Strike Comparison Waveform (v(q) vs v(qnorm)):
+**1 -> 0 Strike Comparison Waveform (v(q) vs v(qnorm)):**
 
 <img width="851" height="617" alt="image" src="https://github.com/user-attachments/assets/2ff74ce9-2ef6-4597-89d8-769529ffdd3c" />
 
-0 -> 1 Strike Comparison Waveform (v(qnorm_n) vs v(qnot)):
+**0 -> 1 Strike Comparison Waveform (v(qnorm_n) vs v(qnot)):**
 
 <img width="857" height="642" alt="image" src="https://github.com/user-attachments/assets/14e26c45-8226-4d00-a163-51a12efac6c3" />
 
-Q<sub>crit</sub> Sweep Table (Ngspice CSV Output):
+**Q<sub>crit</sub> Sweep Table (Ngspice CSV Output):**
 
 <img width="512" height="356" alt="image" src="https://github.com/user-attachments/assets/06fb2f3c-c939-4805-813f-610b6920c63f" />
 
 <img width="557" height="372" alt="image" src="https://github.com/user-attachments/assets/63627ff6-9017-484a-81ab-afecbb9cb82b" />
 
 - The standard D-Latch flipped permanently at around 66.0 fC (280 µA) for the 1 -> 0 strike and around 75 fC (320 µA) for the 0 -> 1 strike. Under the exact same strikes—and up to 236.4 fC (1 mA, over 3.6 times the standard latch's worst-case Q<sub>crit</sub>)—the DICE cell dipped temporarily and recovered cleanly to its original state in both polarities.
+
+Power and Performance Characterization:
+
+- Over a full 0 -> 1 -> 0 write cycle with 10 fF loads, we can extracted propagation delays (t<sub>pLH</sub>, t<sub>pHL</sub>), average dynamic power (0 to 20ns), and static power (5 ns to 7.5 ns).
+
+**PPA Simulation Waveform & Output:**
+
+<img width="882" height="665" alt="image" src="https://github.com/user-attachments/assets/044b7519-4b4e-4af7-80fd-410de3092eea" />
+
+<img width="562" height="252" alt="image" src="https://github.com/user-attachments/assets/36a4ab7d-ba0e-47f4-86b6-a4aeb3e41c18" />
+
+Double-Node Upset Testing:
+
+**DNU Strike Waveform:**
+
+<img width="892" height="675" alt="image" src="https://github.com/user-attachments/assets/b220ccd5-5ee4-4485-9be5-2b6937d532fd" />
+
+**DNU Sweep Table:**
+
+<img width="527" height="157" alt="image" src="https://github.com/user-attachments/assets/967d7ccc-e487-4481-b667-fbfd521df3f9" />
+
+- While DICE is immune to single-node strikes, a single heavy ion can still flip the cell if charge sharing hits two same-state nodes simultaneously. By injecting simultaneous 1 -> 0 strikes onto Q and X3, the DICE cell flipped permanently at 58.9 fC/node(117.8 fC total at 250 µA/node). This confirms why physical separation of same-state nodes (Q from X3, Qnot from X4) and guard rings are strictly required in the upcoming layout phase.
 
 
 
