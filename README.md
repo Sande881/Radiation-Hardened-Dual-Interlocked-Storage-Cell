@@ -132,12 +132,12 @@ Double-Node Upset Testing:
 
 ### 4.4 Schematic Characterization Summary
 
-| Metric | Standard D-Latch | 12T DICE Latch | Notes / Trade-Off |
+| Metric | Standard D-Latch | 12T DICE Latch | Trade-Off |
 | :--- | :--- | :--- | :--- |
 | **Worst-Case Single-Node Q<sub>crit</sub>** | **66.0 fC** (1 -> 0) / **~75.4 fC** (0 -> 1) | **> 236.4 fC** (Immune) | **> 3.6x** verified single-node SEU margin |
-| **Double-Node Upset (DNU) Q<sub>crit</sub>** | N/A | **47.1 fC/node** (94.3 fC total) | Motivates interleaved node separation in layout |
+| **Double-Node Upset (DNU) Q<sub>crit</sub>** | N/A | **47.1 fC/node** (94.2 fC total) | N/A |
 | **Propagation Delay (t<sub>pLH</sub>)** | **219.2 ps** | **70.9 ps** | **3.1x** faster (direct differential write) |
-| **Propagation Delay (t<sub>pHL</sub>)** | **227.0 ps** | **46.9 ps** | **4.8x** faster (strong `W=0.84u` NMOS write) |
+| **Propagation Delay (t<sub>pHL</sub>)** | **227.0 ps** | **46.9 ps** | **4.8x** faster (strong NMOS write) |
 | **Dynamic Power (0 -> 1 -> 0)** | **7.22 µW** | **7.68 µW** | **+6.4%** dynamic power overhead |
 | **Static Leakage Power (Hold)** | **1.89 nW** | **2.41 nW** | **+27.2%** static leakage overhead |
 | **Transistor Count** | **10T** (8T + 2T for inverter) | **14T** (12T + 2T for inverter) | **+40%** device count (area overhead) |
